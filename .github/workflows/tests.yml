@@ -1,0 +1,50 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  formulae:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: macos-arm64, os: macos-latest }
+          - { name: macos-x86_64, os: macos-15-intel }
+          - { name: linux-x86_64, os: ubuntu-latest }
+          - { name: linux-arm64, os: ubuntu-24.04-arm }
+    steps:
+      # Checks this repository out as the tap, too.
+      - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+      # The formulae use the system's ALSA, which a runner may not have.
+      - name: Install ALSA
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libasound2t64
+      - name: Check, install and test every formula
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for file in "$(brew --repository iacbi/tap)"/Formula/*.rb; do
+            formula="iacbi/tap/$(basename "$file" .rb)"
+            echo "::group::$formula"
+            brew install "$formula"
+            brew style "$formula"
+            brew audit --strict --online "$formula"
+            brew test --verbose "$formula"
+            brew uninstall "$formula"
+            echo "::endgroup::"
+          done
