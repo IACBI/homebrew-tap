@@ -5,12 +5,18 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      artifact:
+        description: An artifact of formulae to test in place of the ones here
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: tests-${{ github.ref }}
+  group: tests-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -29,6 +35,14 @@ jobs:
     steps:
       # Checks this repository out as the tap, too.
       - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: inputs.artifact
+        with:
+          name: ${{ inputs.artifact }}
+          path: new
+      - name: Use the new formulae
+        if: inputs.artifact
+        run: cp new/*.rb "$(brew --repository iacbi/tap)/Formula/"
       # The formulae use the system's ALSA, which a runner may not have.
       - name: Install ALSA
         if: runner.os == 'Linux'
