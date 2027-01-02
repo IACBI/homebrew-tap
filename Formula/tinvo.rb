@@ -5,23 +5,23 @@ class Tinvo < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/IACBI/tinvo/releases/download/v0.33.1/tinvo-0.33.1-macos-universal.tar.gz"
-      sha256 "73c50409cb567aeba7860af5c20933a312d141dbbe5a1fc0eb111f01e86b2a48"
+      url "https://github.com/IACBI/tinvo/releases/download/v0.34.0/tinvo-0.34.0-macos-universal.tar.gz"
+      sha256 "356b43e5c29a8af98c91cdef02210f1cd72376e5754c2f103d7643e41b1d8ec0"
     end
     on_intel do
-      url "https://github.com/IACBI/tinvo/releases/download/v0.33.1/tinvo-0.33.1-macos-universal.tar.gz"
-      sha256 "73c50409cb567aeba7860af5c20933a312d141dbbe5a1fc0eb111f01e86b2a48"
+      url "https://github.com/IACBI/tinvo/releases/download/v0.34.0/tinvo-0.34.0-macos-universal.tar.gz"
+      sha256 "356b43e5c29a8af98c91cdef02210f1cd72376e5754c2f103d7643e41b1d8ec0"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/IACBI/tinvo/releases/download/v0.33.1/tinvo-0.33.1-linux-arm64.tar.gz"
-      sha256 "7b62ba565807ec1d4126323e38d0b1bd6bebdef5f60ecc4b33dd9bfcdc7c74e8"
+      url "https://github.com/IACBI/tinvo/releases/download/v0.34.0/tinvo-0.34.0-linux-arm64.tar.gz"
+      sha256 "52f73acc92145f91f1c4aabdc2d77a1a8f457e861755628d69ab28a507cdbb53"
     end
     on_intel do
-      url "https://github.com/IACBI/tinvo/releases/download/v0.33.1/tinvo-0.33.1-linux-x86_64.tar.gz"
-      sha256 "eaf424684afa7f21b9cabcb1a23826a51e352cacbdaf98a18d96bdcc06b14fb5"
+      url "https://github.com/IACBI/tinvo/releases/download/v0.34.0/tinvo-0.34.0-linux-x86_64.tar.gz"
+      sha256 "4ff41d9dcfe329d378d7a8493117fdf9d2ece4d760734dff5de7ce9e1cf90a4c"
     end
   end
 
